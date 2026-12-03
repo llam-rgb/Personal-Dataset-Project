@@ -10,7 +10,7 @@ Cleaning and transformation:
 First, my code reads the six weekly files, keeping only the columns needed, stacks them together and keeps regular-season games only (season_type == "REG"). Then the code creates turnovers (interceptions thrown + fumbles lost), first_downs and total_yards (passing + rushing) for each team in each game. Then the code combines each team-game to its opponent's row from the same game to get the opponent's turnovers and yards. Then the code joins the schedule file to get the final score, and creates home (1 if the team was the home team).
 Removes the 5 tied games, then creates win (1 if the team scored more than its opponent, 0 if less), turnover_margin (opponent turnovers minus own turnovers), yard_diff (own total yards minus the opponent's) and yards_per_play. In the end, it saves the result as nfl_game_outcomes_2020_2025.csv: 3,220 rows (one per team per game) and 24 columns, with exactly 50% wins.
 
-Visualizations
+Visualizations:
 Each boxplot compares losses (0) and wins (1) on one statistic (Turnover Margin, Yard Differential, Penalty Yards) The box shows the middle 50% of games and the line inside it is the median; the less the two boxes overlap, the better that statistic separates wins from losses.
 
 Analysis: 
