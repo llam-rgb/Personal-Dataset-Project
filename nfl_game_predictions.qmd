@@ -1,0 +1,52 @@
+---
+title: "NFL_Winning_Analysis"
+format: html
+editor: visual
+---
+
+# What predicts winning an NFL game using Logistic regression
+# Fit on the 2020-2024 seasons, test on the 2025 season
+
+#Logistic Regression and Confusion Matrix
+
+```{r}
+fit <- games %>%
+  filter(season <= 2024)
+
+test <- games %>%
+  filter(season == 2025)
+
+m <- glm(win ~ turnover_margin + yard_diff + penalty_yards,
+         family = binomial, data = fit)
+summary(m)
+
+test$p <- predict(m, newdata = test, type = "response")
+test$pred <- if_else(test$p > 0.5, 1, 0)
+
+mean(test$pred == test$win)
+
+table(test$win, test$pred)
+
+```
+
+#Data Visualizations
+
+```{r}
+ggplot(games, aes(x = factor(win), y = turnover_margin)) +
+  geom_boxplot() +
+  labs(title = "Turnover margin in losses vs wins",
+       x = "Game result (0 = loss, 1 = win)", y = "Turnover margin")
+
+ggplot(games, aes(x = factor(win), y = yard_diff)) +
+  geom_boxplot() +
+  labs(title = "Yard differential in losses vs wins",
+       x = "Game result (0 = loss, 1 = win)", y = "Yard differential")
+
+ggplot(games, aes(x = factor(win), y = penalty_yards)) +
+  geom_boxplot() +
+  labs(title = "Penalty yards in losses vs wins",
+       x = "Game result (0 = loss, 1 = win)", y = "Penalty yards")
+```
+
+
+
