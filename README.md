@@ -1,4 +1,4 @@
-Motivation
+Motivation:
 For this project, I wanted to explore what actually goes along with winning an NFL game. Announcers and fans talk about turnovers, yardage and penalties, but I wanted to see which of these statistics really separates winning teams from losing teams. This led me to my big question: Which game statistics best predicts wins and losses in the NFL, and can they be used to determine the result of a game?
 
 Data Process: 
